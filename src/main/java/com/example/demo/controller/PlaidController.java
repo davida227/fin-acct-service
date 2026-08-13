@@ -28,12 +28,19 @@ public class PlaidController {
     @PostMapping("/exchange-token")
     public Map<String, String> exchangeToken(@RequestBody Map<String, String> body) throws IOException {
         String publicToken = body.get("public_token");
-        plaidService.exchangePublicToken(DEFAULT_USER_ID, publicToken);
+        String institutionName = body.get("institution_name");
+        plaidService.exchangePublicToken(DEFAULT_USER_ID, publicToken, institutionName);
         return java.util.Collections.singletonMap("status", "success");
     }
 
     @GetMapping("/accounts")
-    public List<AccountBase> getAccounts() {
+    public List<Map<String, Object>> getAccounts() {
         return plaidService.getAccounts(DEFAULT_USER_ID);
+    }
+
+    @DeleteMapping("/items/{itemId}")
+    public Map<String, String> deleteItem(@PathVariable String itemId) throws IOException {
+        plaidService.deleteItem(DEFAULT_USER_ID, itemId);
+        return java.util.Collections.singletonMap("status", "success");
     }
 }
